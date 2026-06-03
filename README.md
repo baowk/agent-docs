@@ -9,7 +9,7 @@
 ## 目录结构
 
 ```
-docs/                          ← 知识体系（本仓库）
+docs/
 ├── layer1/                    OS 与沙箱（6 篇）
 ├── layer2/                    并发与异步（5 篇）
 ├── layer3/                    状态机与类型驱动（5 篇）
@@ -18,11 +18,6 @@ docs/                          ← 知识体系（本仓库）
 ├── learning/                  学习路径（3 篇）
 ├── reference/                 参考对照（2 篇）
 └── strategy/                  策略文档（3 篇）
-
-delta/                         ← 代码工程（独立目录）
-├── docs/architecture.md       项目架构设计
-├── Cargo.toml                 workspace root
-└── crates/                    Rust crates
 ```
 
 ---
@@ -117,9 +112,3 @@ delta/                         ← 代码工程（独立目录）
 | [如何架构一个 Agent](strategy/如何架构一个agent.md) | 六条第一性原理、顶层骨架、关键抽象、反向决策 |
 | [写一个 Agent 需要多大团队](strategy/写一个%20Agent%20需要多大团队.md) | 反规模特性、按产品形态配置、必备角色 |
 | [让 AI 来写 Agent 的优劣与红线](strategy/让%20AI%20来写%20Agent%20的优劣与红线.md) | 红利、陷阱、绝对红线、协作模式 |
-
----
-
-## Delta 项目
-
-项目代码位于 `../delta/`，架构设计文档：[Delta 架构设计](../delta/docs/architecture.md)
