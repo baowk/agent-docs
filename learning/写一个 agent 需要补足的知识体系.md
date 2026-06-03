@@ -221,8 +221,6 @@
 ## 九、源码实现对照
 
 > 基于 Claude Code (TypeScript) 和 Codex CLI (Rust) 的真实源码，对照各主题的实现方式。
->
-> 👉 完整文档：[源码实现对照：Claude Code vs Codex](../reference/源码实现对照-Claude-Code-vs-Codex.md)
 
 | 主题 | Codex (Rust) | Claude Code (TypeScript) |
 |---|---|---|
