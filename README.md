@@ -106,7 +106,8 @@
 
 ## 源码对照
 
-[源码实现对照：Claude Code vs Codex](源码实现对照-Claude-Code-vs-Codex.md) — 11 个核心主题的逐项实现对比，每篇 Layer 文档末尾也有对应章节的源码链接。
+- [源码实现对照：Claude Code vs Codex](源码实现对照-Claude-Code-vs-Codex.md) — 11 个核心主题的逐项实现对比
+- [Rust Agent 架构设计](Rust-Agent-架构设计.md) — 项目技术蓝图：Crate 划分、核心类型、沙箱、存储、四阶段 Milestone
 
 ## 学习路径
 
