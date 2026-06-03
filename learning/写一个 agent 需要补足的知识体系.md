@@ -10,12 +10,12 @@
 
 | 主题 | 为什么必学 | 关键概念 | 文档 |
 |---|---|---|---|
-| **进程/线程/信号** | agent 的取消、超时、子进程清理全靠它 | wait/waitpid、SIGTERM/SIGKILL、process group |[进程线程信号](layer1/进程线程信号.md)|
-| **macOS Seatbelt** | OS 级沙箱 | `sandbox-exec`、profile DSL |[macOS Seatbelt 沙箱](layer1/macOS-Seatbelt沙箱.md)|
-| **Linux Landlock + seccomp** | Linux 沙箱 | ruleset、syscall filter |[Linux Landlock 与 seccomp 沙箱](layer1/Linux-Landlock与seccomp沙箱.md)|
-| **Windows Job Object** | Win 沙箱 | nested jobs、kill-on-close |[Windows Job Object 沙箱](layer1/Windows-Job-Object沙箱.md)|
-| **WASI / WASM** | 跨语言沙箱插件 | capability token、resource limits |[WASI WASM 沙箱](layer1/WASI-WASM沙箱.md)|
-| **文件锁、原子写、fsync** | session/memory 存储一致性 | flock、rename(2) 原子性 |[文件锁 原子写 fsync](layer1/文件锁-原子写-fsync.md)|
+| **进程/线程/信号** | agent 的取消、超时、子进程清理全靠它 | wait/waitpid、SIGTERM/SIGKILL、process group |[进程线程信号](../layer1/进程线程信号.md)|
+| **macOS Seatbelt** | OS 级沙箱 | `sandbox-exec`、profile DSL |[macOS Seatbelt 沙箱](../layer1/macOS-Seatbelt沙箱.md)|
+| **Linux Landlock + seccomp** | Linux 沙箱 | ruleset、syscall filter |[Linux Landlock 与 seccomp 沙箱](../layer1/Linux-Landlock与seccomp沙箱.md)|
+| **Windows Job Object** | Win 沙箱 | nested jobs、kill-on-close |[Windows Job Object 沙箱](../layer1/Windows-Job-Object沙箱.md)|
+| **WASI / WASM** | 跨语言沙箱插件 | capability token、resource limits |[WASI WASM 沙箱](../layer1/WASI-WASM沙箱.md)|
+| **文件锁、原子写、fsync** | session/memory 存储一致性 | flock、rename(2) 原子性 |[文件锁 原子写 fsync](../layer1/文件锁-原子写-fsync.md)|
 
 → **缺这一层，你的 agent 就只能靠 prompt 自律。**
 
@@ -23,11 +23,11 @@
 
 | 主题 | 为什么必学 | 关键概念 | 文档 |
 |---|---|---|---|
-| **Structured concurrency** | task 的取消必须可传播 | Trio、Kotlin、Rust 1.75+ |[Structured Concurrency](layer2/Structured-Concurrency.md)|
-| **Actor / CSP** | RunManager 本质是 actor | Erlang/Akka 思路、tokio channels |[Actor CSP](layer2/Actor-CSP.md)|
-| **Backpressure** | provider 流可能比 UI 快 / 慢 | bounded channel、drop strategy |[Backpressure](layer2/Backpressure.md)|
-| **Cancellation propagation** | 取消必须可达 | ctx cancel、cooperative vs preemptive |[Cancellation Propagation](layer2/Cancellation-Propagation.md)|
-| **Race conditions in lifecycle** | 终态幂等 / wait 投递 | happens-before、CAS、memory ordering |[Race Conditions in Lifecycle](layer2/Race-Conditions-in-Lifecycle.md)|
+| **Structured concurrency** | task 的取消必须可传播 | Trio、Kotlin、Rust 1.75+ |[Structured Concurrency](../layer2/Structured-Concurrency.md)|
+| **Actor / CSP** | RunManager 本质是 actor | Erlang/Akka 思路、tokio channels |[Actor CSP](../layer2/Actor-CSP.md)|
+| **Backpressure** | provider 流可能比 UI 快 / 慢 | bounded channel、drop strategy |[Backpressure](../layer2/Backpressure.md)|
+| **Cancellation propagation** | 取消必须可达 | ctx cancel、cooperative vs preemptive |[Cancellation Propagation](../layer2/Cancellation-Propagation.md)|
+| **Race conditions in lifecycle** | 终态幂等 / wait 投递 | happens-before、CAS、memory ordering |[Race Conditions in Lifecycle](../layer2/Race-Conditions-in-Lifecycle.md)|
 
 → **缺这一层，你的 lifecycle 会有难以复现的 bug。**
 
@@ -35,11 +35,11 @@
 
 | 主题 | 为什么必学 | 关键概念 | 文档 |
 |---|---|---|---|
-| **有限状态机正式建模** | RunState 转移正确性 | sealed enum、exhaustive match |[有限状态机正式建模](layer3/有限状态机正式建模.md)|
-| **Make illegal states unrepresentable** | 让编译器替你查 | sum types、phantom types、newtype |[Make Illegal States Unrepresentable](layer3/Make-Illegal-States-Unrepresentable.md)|
-| **Property-based testing** | 状态机覆盖太大 | quickcheck、proptest |[Property Based Testing](layer3/Property-Based-Testing.md)|
-| **Invariant 驱动设计** | 不变量在哪检查 | DbC（design by contract） |[Invariant 驱动设计](layer3/Invariant-驱动设计.md)|
-| **Event sourcing** | replay 与 audit 的基础 | append-only log、snapshot |[Event Sourcing](layer3/Event-Sourcing.md)|
+| **有限状态机正式建模** | RunState 转移正确性 | sealed enum、exhaustive match |[有限状态机正式建模](../layer3/有限状态机正式建模.md)|
+| **Make illegal states unrepresentable** | 让编译器替你查 | sum types、phantom types、newtype |[Make Illegal States Unrepresentable](../layer3/Make-Illegal-States-Unrepresentable.md)|
+| **Property-based testing** | 状态机覆盖太大 | quickcheck、proptest |[Property Based Testing](../layer3/Property-Based-Testing.md)|
+| **Invariant 驱动设计** | 不变量在哪检查 | DbC（design by contract） |[Invariant 驱动设计](../layer3/Invariant-驱动设计.md)|
+| **Event sourcing** | replay 与 audit 的基础 | append-only log、snapshot |[Event Sourcing](../layer3/Event-Sourcing.md)|
 
 → **缺这一层，你的 agent 会出"理论上不可能发生"的状态。**
 
@@ -47,14 +47,14 @@
 
 | 主题 | 为什么必学 | 关键概念 | 文档 |
 |---|---|---|---|
-| **token 经济学** | 上下文管理的基础 | tokenizer、BPE、context window 拆分 |[Token 经济学](layer4/Token-经济学.md)|
-| **streaming 协议** | provider 流式细节 | SSE、chunk boundary、partial JSON |[Streaming 协议](layer4/Streaming-协议.md)|
-| **Tool calling / Function calling 格式** | 各家协议差异 | OpenAI tools、Anthropic tool_use、Gemini parts |[Tool Calling 格式](layer4/Tool-Calling-格式.md)|
-| **Structured output** | 工具结果可验证 | JSON Schema、Pydantic、Zod |[Structured Output](layer4/Structured-Output.md)|
-| **Context engineering** | 压缩、淘汰、检索时机 | sliding window、summarization、RAG 何时不用 |[Context Engineering](layer4/Context-Engineering.md)|
-| **Prompt injection 防御** | 工具/Web 内容污染 | system instruction 与 user data 分离 |[Prompt Injection 防御](layer4/Prompt-Injection-防御.md)|
-| **模型差异性** | 同 prompt 跨模型不一致 | sampling、temperature、top_p、seed |[模型差异性](layer4/模型差异性.md)|
-| **失败模式分类** | timeout / refusal / hallucination / loop | retry policy 设计 |[失败模式分类](layer4/失败模式分类.md)|
+| **token 经济学** | 上下文管理的基础 | tokenizer、BPE、context window 拆分 |[Token 经济学](../layer4/Token-经济学.md)|
+| **streaming 协议** | provider 流式细节 | SSE、chunk boundary、partial JSON |[Streaming 协议](../layer4/Streaming-协议.md)|
+| **Tool calling / Function calling 格式** | 各家协议差异 | OpenAI tools、Anthropic tool_use、Gemini parts |[Tool Calling 格式](../layer4/Tool-Calling-格式.md)|
+| **Structured output** | 工具结果可验证 | JSON Schema、Pydantic、Zod |[Structured Output](../layer4/Structured-Output.md)|
+| **Context engineering** | 压缩、淘汰、检索时机 | sliding window、summarization、RAG 何时不用 |[Context Engineering](../layer4/Context-Engineering.md)|
+| **Prompt injection 防御** | 工具/Web 内容污染 | system instruction 与 user data 分离 |[Prompt Injection 防御](../layer4/Prompt-Injection-防御.md)|
+| **模型差异性** | 同 prompt 跨模型不一致 | sampling、temperature、top_p、seed |[模型差异性](../layer4/模型差异性.md)|
+| **失败模式分类** | timeout / refusal / hallucination / loop | retry policy 设计 |[失败模式分类](../layer4/失败模式分类.md)|
 
 → **缺这一层，你只是"调 API"，不是"做 agent"。**
 
@@ -62,13 +62,13 @@
 
 | 主题 | 为什么必学 | 关键概念 | 文档 |
 |---|---|---|---|
-| **Capability-based security** | 权限模型基石 | object capabilities、不可伪造的句柄 |[Capability-based Security](layer5/Capability-based-Security.md)|
-| **Replay & audit** | debug 与合规 | deterministic replay、 audit log schema |[Replay and Audit](layer5/Replay-and-Audit.md)|
-| **Subagent / 多 agent 协调** | 委派模型 | snapshot 继承、blast radius |[Subagent 多Agent协调](layer5/Subagent-多Agent协调.md)|
-| **Memory 分级** | trusted / diagnostic / skipped | provenance tag |[Memory 分级](layer5/Memory-分级.md)|
-| **Compact / handoff** | 长任务存续 | summary contract、anchor 引用 |[Compact and Handoff](layer5/Compact-and-Handoff.md)|
-| **Hook 系统** | 外部扩展 | fail-closed、紧急绕过 |[Hook 系统](layer5/Hook-系统.md)|
-| **Agent Team 协调** | 持久多 Agent 协作 | Leader/Worker、Mailbox、Team Memory |[Agent Team 协调](layer5/Agent-Team-协调.md)|
+| **Capability-based security** | 权限模型基石 | object capabilities、不可伪造的句柄 |[Capability-based Security](../layer5/Capability-based-Security.md)|
+| **Replay & audit** | debug 与合规 | deterministic replay、 audit log schema |[Replay and Audit](../layer5/Replay-and-Audit.md)|
+| **Subagent / 多 agent 协调** | 委派模型 | snapshot 继承、blast radius |[Subagent 多Agent协调](../layer5/Subagent-多Agent协调.md)|
+| **Memory 分级** | trusted / diagnostic / skipped | provenance tag |[Memory 分级](../layer5/Memory-分级.md)|
+| **Compact / handoff** | 长任务存续 | summary contract、anchor 引用 |[Compact and Handoff](../layer5/Compact-and-Handoff.md)|
+| **Hook 系统** | 外部扩展 | fail-closed、紧急绕过 |[Hook 系统](../layer5/Hook-系统.md)|
+| **Agent Team 协调** | 持久多 Agent 协作 | Leader/Worker、Mailbox、Team Memory |[Agent Team 协调](../layer5/Agent-Team-协调.md)|
 
 → **缺这一层，你只能写出 demo，做不出产品。**
 
@@ -222,7 +222,7 @@
 
 > 基于 Claude Code (TypeScript) 和 Codex CLI (Rust) 的真实源码，对照各主题的实现方式。
 >
-> 👉 完整文档：[源码实现对照：Claude Code vs Codex](源码实现对照-Claude-Code-vs-Codex.md)
+> 👉 完整文档：[源码实现对照：Claude Code vs Codex](../reference/源码实现对照-Claude-Code-vs-Codex.md)
 
 | 主题 | Codex (Rust) | Claude Code (TypeScript) |
 |---|---|---|

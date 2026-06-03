@@ -590,7 +590,7 @@ Phase 2: Global Consolidation（全局串行）
 → 没有脱敏、选择策略、合并
 ```
 
-> 完整对照见 [源码实现对照文档](../源码实现对照-Claude-Code-vs-Codex.md)
+> 完整对照见 [源码实现对照文档](../reference/源码实现对照-Claude-Code-vs-Codex.md)
 
 ---
 

@@ -520,7 +520,7 @@ compact_user_message_max_tokens = 20,000
   → 更简单但不可控
 ```
 
-> 完整对照见 [源码实现对照文档](../源码实现对照-Claude-Code-vs-Codex.md)
+> 完整对照见 [源码实现对照文档](../reference/源码实现对照-Claude-Code-vs-Codex.md)
 
 ---
 

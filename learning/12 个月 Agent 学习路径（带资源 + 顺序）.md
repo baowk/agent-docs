@@ -295,7 +295,7 @@
 
 ### 必读代码
 - 💻 **OpenHands (前 OpenDevin)** —— sub-agent + sandboxing 集成最完整的开源例子
-- 💻 **Claude Code 的 Team 架构源码** —— Leader/Worker + Mailbox + Team Memory，详见 [Agent Team 协调](layer5/Agent-Team-协调.md)
+- 💻 **Claude Code 的 Team 架构源码** —— Leader/Worker + Mailbox + Team Memory，详见 [Agent Team 协调](../layer5/Agent-Team-协调.md)
 - 💻 **Claude Code 的 Task tool 行为**（黑盒，通过实验观察）
 
 ### 练习

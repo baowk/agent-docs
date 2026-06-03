@@ -702,7 +702,7 @@ BypassPermissionsMode：
 3. **BANNED_PREFIX 启发式是实用的 Capability 近似**——不是编译时不可伪造的对象，而是运行时的硬编码列表 + Policy 规则，在工程上更务实
 4. **子 Agent 权限继承必须显式检查**——Codex 的 child_uses_parent_exec_policy 和 Claude Code 的 handleSwarmWorkerPermission 都确保子 Agent 不超越父 Agent 权限
 
-> 完整对照见 [源码实现对照文档](../源码实现对照-Claude-Code-vs-Codex.md)
+> 完整对照见 [源码实现对照文档](../reference/源码实现对照-Claude-Code-vs-Codex.md)
 
 ---
 

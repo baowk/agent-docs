@@ -707,7 +707,7 @@ Team 管理：
 3. **Task 管理是多 Agent 系统的必要基础设施**——Claude Code 的 6 个 Task 工具 + TaskListWatcher 提供了完整的生命周期管理；Codex 目前缺失
 4. **Blast Radius 在代码层面体现为 channel 隔离**——子 Agent 通过 bounded channel 通信，父 Agent 通过 ops_tx 控制子 Agent，这是 Actor 模型的具体实践
 
-> 完整对照见 [源码实现对照文档](../源码实现对照-Claude-Code-vs-Codex.md)
+> 完整对照见 [源码实现对照文档](../reference/源码实现对照-Claude-Code-vs-Codex.md)
 
 ---
 

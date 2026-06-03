@@ -1,33 +1,31 @@
-# Agent 知识体系文档
+# Delta — Agent 知识体系文档
 
 > 写好一个 Agent，70% 的难点不在 LLM，在系统工程；20% 在设计哲学，10% 才在 prompt 与模型。
 
 基于 Claude Code (TypeScript) 和 Codex CLI (Rust) 的真实源码，系统化整理的 Agent 构建知识体系。
 
-## 文档结构
+---
+
+## 目录结构
 
 ```
-├── 五层必修知识（按抽象层从下到上）
-│   ├── layer1/  OS 与沙箱（6 篇）
-│   ├── layer2/  并发与异步（5 篇）
-│   ├── layer3/  状态机与类型驱动（5 篇）
-│   ├── layer4/  LLM 工程（8 篇）
-│   └── layer5/  Agent 系统设计（7 篇）
-│
-├── 知识体系总览
-│   ├── 写一个 agent 需要补足的知识体系.md
-│   ├── 12 个月 Agent 学习路径（带资源 + 顺序）.md
-│   └── 12 个月骨架之外，还该补的知识.md
-│
-├── 源码对照
-│   └── 源码实现对照-Claude-Code-vs-Codex.md
-│
-└── 专题
-    ├── Agent测评-方法论与基准.md
-    ├── 如何架构一个agent.md
-    ├── 写一个 Agent 需要多大团队.md
-    └── 让 AI 来写 Agent 的优劣与红线.md
+docs/                          ← 知识体系（本仓库）
+├── layer1/                    OS 与沙箱（6 篇）
+├── layer2/                    并发与异步（5 篇）
+├── layer3/                    状态机与类型驱动（5 篇）
+├── layer4/                    LLM 工程（8 篇）
+├── layer5/                    Agent 系统设计（7 篇）
+├── learning/                  学习路径（3 篇）
+├── reference/                 参考对照（2 篇）
+└── strategy/                  策略文档（3 篇）
+
+delta/                         ← 代码工程（独立目录）
+├── docs/architecture.md       项目架构设计
+├── Cargo.toml                 workspace root
+└── crates/                    Rust crates
 ```
+
+---
 
 ## Layer 1：OS 与沙箱
 
@@ -95,22 +93,33 @@
 | [Compact and Handoff](layer5/Compact-and-Handoff.md) | summary contract、anchor 引用 |
 | [Hook 系统](layer5/Hook-系统.md) | fail-closed、紧急绕过 |
 
-## 专题文档
-
-| 文档 | 内容 |
-|---|---|
-| [Agent测评：方法论、基准与生产实践](Agent测评-方法论与基准.md) | pass@k vs pass^k、LLM-as-Judge、SWE-bench/τ-bench/GAIA、Golden Set 实操 |
-| [如何架构一个 Agent](如何架构一个agent.md) | 六条第一性原理、顶层骨架、关键抽象、反向决策 |
-| [写一个 Agent 需要多大团队](写一个%20Agent%20需要多大团队.md) | 反规模特性、按产品形态配置、必备角色、反模式 |
-| [让 AI 来写 Agent 的优劣与红线](让%20AI%20来写%20Agent%20的优劣与红线.md) | 红利、陷阱、绝对红线、协作模式、检测堕落 |
-
-## 源码对照
-
-- [源码实现对照：Claude Code vs Codex](源码实现对照-Claude-Code-vs-Codex.md) — 11 个核心主题的逐项实现对比
-- [Rust Agent 架构设计](Rust-Agent-架构设计.md) — 项目技术蓝图：Crate 划分、核心类型、沙箱、存储、四阶段 Milestone
+---
 
 ## 学习路径
 
-- [写一个 Agent 需要补足的知识体系](写一个%20agent%20需要补足的知识体系.md) — 五层必修 + 进阶专题 + 思维方式 + 反模式
-- [12 个月 Agent 学习路径](12%20个月%20Agent%20学习路径（带资源%20+%20顺序）.md) — 每月核心书/章节 → 必看 talk → 必读代码 → 必做练习
-- [12 个月骨架之外，还该补的知识](12%20个月骨架之外，还该补的知识.md) — Evals、安全攻防、产品 UX、运维 SLO、成本工程等 15 项补充
+| 文档 | 内容 |
+|---|---|
+| [写一个 Agent 需要补足的知识体系](learning/写一个%20agent%20需要补足的知识体系.md) | 五层必修 + 进阶专题 + 思维方式 + 反模式 |
+| [12 个月 Agent 学习路径](learning/12%20个月%20Agent%20学习路径（带资源%20+%20顺序）.md) | 每月核心书/章节 → 必看 talk → 必读代码 → 必做练习 |
+| [12 个月骨架之外，还该补的知识](learning/12%20个月骨架之外，还该补的知识.md) | Evals、安全攻防、产品 UX、运维 SLO、成本工程 |
+
+## 参考对照
+
+| 文档 | 内容 |
+|---|---|
+| [源码实现对照：Claude Code vs Codex](reference/源码实现对照-Claude-Code-vs-Codex.md) | 11 个核心主题的逐项实现对比 |
+| [Agent 测评：方法论与基准](reference/Agent测评-方法论与基准.md) | pass@k vs pass^k、LLM-as-Judge、Golden Set |
+
+## 策略文档
+
+| 文档 | 内容 |
+|---|---|
+| [如何架构一个 Agent](strategy/如何架构一个agent.md) | 六条第一性原理、顶层骨架、关键抽象、反向决策 |
+| [写一个 Agent 需要多大团队](strategy/写一个%20Agent%20需要多大团队.md) | 反规模特性、按产品形态配置、必备角色 |
+| [让 AI 来写 Agent 的优劣与红线](strategy/让%20AI%20来写%20Agent%20的优劣与红线.md) | 红利、陷阱、绝对红线、协作模式 |
+
+---
+
+## Delta 项目
+
+项目代码位于 `../delta/`，架构设计文档：[Delta 架构设计](../delta/docs/architecture.md)

@@ -684,7 +684,7 @@ Team 核心架构：
 | 成员状态 | 无 | isActive + mode 实时同步 |
 | 资源清理 | 无 | Git Worktree + Session 注册 |
 
-> 详见 [Agent Team 协调](./layer5/Agent-Team-协调.md)
+> 详见 [Agent Team 协调](../layer5/Agent-Team-协调.md)
 
 ---
 

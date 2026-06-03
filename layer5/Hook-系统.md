@@ -610,7 +610,7 @@ prompt — LLM 判断（额外一次 LLM 调用）
   其他 → 错误
 ```
 
-> 完整对照见 [源码实现对照文档](../源码实现对照-Claude-Code-vs-Codex.md)
+> 完整对照见 [源码实现对照文档](../reference/源码实现对照-Claude-Code-vs-Codex.md)
 
 ---
 

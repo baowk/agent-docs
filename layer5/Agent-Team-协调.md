@@ -837,7 +837,7 @@ teammateContext.ts 的设计：
 4. **Team Memory 的安全性是底线**——路径遍历、symlink 逃逸、敏感数据泄漏是真实攻击向量；两阶段验证（resolve + realpath）是必要措施
 5. **10 种消息类型构成完整的 Agent 协议**——从空闲通知到权限请求到关闭握手，每种消息都有明确的发送方、接收方和处理逻辑
 
-> 完整对照见 [源码实现对照文档](../源码实现对照-Claude-Code-vs-Codex.md)
+> 完整对照见 [源码实现对照文档](../reference/源码实现对照-Claude-Code-vs-Codex.md)
 > 前置知识见 [Subagent / 多 Agent 协调](./Subagent-多Agent协调.md)
 
 ---

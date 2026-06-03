@@ -697,7 +697,7 @@ Compaction 感知：
 3. **审计和可观测性是不同层次**——Codex 用 OpenTelemetry 做运行时可观测性，用 SQLite audit 做事后审计；两者互补
 4. **"独立于模型"是最基本也最重要的要求**——两个 Agent 都做到了审计系统不依赖 LLM 写日志
 
-> 完整对照见 [源码实现对照文档](../源码实现对照-Claude-Code-vs-Codex.md)
+> 完整对照见 [源码实现对照文档](../reference/源码实现对照-Claude-Code-vs-Codex.md)
 
 ---
 
