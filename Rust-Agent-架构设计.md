@@ -24,7 +24,7 @@
 | 平台 | macOS (x86_64 + aarch64), Linux (x86_64 + aarch64), Windows 8+ (x86_64) |
 | 异步运行时 | tokio multi-thread |
 | 存储 | SQLite (WAL mode) |
-| 最小 Provider | OpenAI 或 Anthropic（二选一先实现） |
+| 最小 Provider | 统一 Provider trait，P1 先实现 OpenAI，P2 加 Anthropic + Local |
 
 ### 1.3 不做清单（所有阶段明确排除）
 
@@ -116,7 +116,7 @@ agent-skills (P3)
 |---|---|---|
 | `agent-core` | Run/RunState/AuditEvent/Capability 等核心类型，零业务逻辑 | P1 |
 | `agent-runtime` | RunManager 状态机、Turn 调度、Permission 匹配 | P1 |
-| `agent-provider` | Provider trait + streaming + tool_use 协议适配 | P1 |
+| `agent-provider` | 统一 Provider trait + OpenAI/Anthropic/Local 实现 + streaming + tool_use 协议适配 | P1 |
 | `agent-sandbox` | 沙箱抽象层 + macOS/Linux/Windows 具体实现 | P1 |
 | `agent-tools` | 内置工具 trait + read/write/grep/shell 实现 | P1 |
 | `agent-store` | SQLite 连接池、schema migration、CRUD | P1 |
@@ -553,7 +553,138 @@ enum DisplayEvent {
 }
 ```
 
-### 4.3 Provider Streaming 的 Backpressure
+### 4.3 统一 Provider Trait
+
+```rust
+// agent-provider/src/lib.rs
+
+/// 所有 LLM 后端实现此 trait，保证上层与具体厂商解耦
+#[async_trait]
+pub trait Provider: Send + Sync {
+    /// 模型标识
+    fn model_id(&self) -> &str;
+
+    /// 流式调用（主路径）
+    async fn stream(
+        &self,
+        request: ProviderRequest,
+    ) -> Result<ProviderStream, ProviderError>;
+
+    /// 非流式调用（用于内部任务如 compact summary）
+    async fn complete(
+        &self,
+        request: ProviderRequest,
+    ) -> Result<ProviderResponse, ProviderError>;
+
+    /// 查询模型能力（用于适配工具格式等差异）
+    fn capabilities(&self) -> ProviderCapabilities;
+}
+
+/// 统一请求格式，与厂商无关
+pub struct ProviderRequest {
+    pub messages: Vec<Message>,
+    pub tools: Vec<ToolDef>,
+    pub max_tokens: u32,
+    pub temperature: Option<f32>,
+    pub system: Option<String>,
+    pub stop_sequences: Vec<String>,
+}
+
+/// 统一响应格式
+pub struct ProviderResponse {
+    pub content: String,
+    pub tool_calls: Vec<ToolCall>,
+    pub usage: TokenUsage,
+    pub stop_reason: StopReason,
+}
+
+pub enum StopReason {
+    EndTurn,
+    ToolUse,
+    MaxTokens,
+    StopSequence,
+}
+
+/// 模型能力声明（各厂商差异点）
+pub struct ProviderCapabilities {
+    pub max_context_tokens: u32,
+    pub max_output_tokens: u32,
+    pub supports_tools: bool,
+    pub supports_vision: bool,
+    pub supports_cache: bool,
+    pub tool_call_format: ToolCallFormat,  // OpenAI vs Anthropic 差异
+}
+
+pub enum ToolCallFormat {
+    OpenAI,       // function_call / tools 格式
+    Anthropic,    // tool_use content block
+    Generic,      // 通用格式（local model）
+}
+```
+
+**实现分层**：
+
+```
+agent-provider/
+├── src/
+│   ├── lib.rs           # Provider trait + ProviderRequest/Response
+│   ├── stream.rs        # ProviderStream + StreamChunk
+│   ├── openai/
+│   │   ├── mod.rs       # OpenAiProvider impl Provider
+│   │   ├── types.rs     # OpenAI API 专属类型
+│   │   └── stream.rs    # SSE 解析 → StreamChunk 转换
+│   ├── anthropic/       # (P2) AnthropicProvider impl Provider
+│   │   ├── mod.rs
+│   │   ├── types.rs
+│   │   └── stream.rs
+│   ├── local/           # (P2) LocalProvider impl Provider
+│   │   └── mod.rs
+│   └── registry.rs      # ProviderRegistry: 按 model_id 路由到具体实现
+```
+
+**Provider 注册与路由**：
+
+```rust
+// agent-provider/src/registry.rs
+
+pub struct ProviderRegistry {
+    providers: HashMap<String, Arc<dyn Provider>>,
+}
+
+impl ProviderRegistry {
+    pub fn register(&mut self, model_prefix: &str, provider: Arc<dyn Provider>) {
+        self.providers.insert(model_prefix.to_string(), provider);
+    }
+
+    /// 根据 model_id 自动路由到对应 Provider
+    /// e.g. "gpt-4o" → OpenAiProvider
+    ///      "claude-sonnet-4-20250514" → AnthropicProvider
+    ///      "local:qwen2" → LocalProvider
+    pub fn resolve(&self, model_id: &str) -> Option<Arc<dyn Provider>> {
+        self.providers.iter()
+            .find(|(prefix, _)| model_id.starts_with(prefix.as_str()))
+            .map(|(_, p)| Arc::clone(p))
+    }
+}
+```
+
+**P1 只实现 OpenAI**，但 Runtime 通过 trait 调用，永不直接依赖具体实现：
+
+```rust
+// agent-runtime 中的使用方式（与厂商解耦）
+async fn execute_turn(
+    provider: &dyn Provider,  // ← trait object，不知道背后是 OpenAI 还是 Anthropic
+    ctx: TurnContext,
+) -> TurnOutcome {
+    let request = build_request(&ctx);
+    let stream = provider.stream(request).await?;
+    // ...处理 stream
+}
+```
+
+---
+
+### 4.4 Provider Streaming 的 Backpressure
 
 ```rust
 // agent-provider/src/stream.rs
@@ -996,7 +1127,7 @@ Replay 流程:
 **涉及 Crate**：
 - `agent-core` (完整)
 - `agent-runtime` (RunManager + Turn loop)
-- `agent-provider` (单 Provider: Anthropic)
+- `agent-provider` (统一 trait + OpenAI 实现)
 - `agent-sandbox` (三平台)
 - `agent-tools` (read, write, grep, shell, list_dir)
 - `agent-store` (schema + 基础 CRUD)
@@ -1036,7 +1167,7 @@ impl RunManager {
 - `agent-audit` (完整)
 
 **增强**：
-- `agent-provider`: 增加 OpenAI + Local model
+- `agent-provider`: 增加 Anthropic + Local model
 - `agent-runtime`: 增加 Hooks 系统
 - `agent-config`: 增加 Hook 配置
 
@@ -1461,8 +1592,8 @@ agent config show          # 显示当前有效配置
 # ~/.config/agent/config.toml
 
 [model]
-default = "claude-sonnet-4-20250514"
-fallback = "gpt-4o"  # provider 不可用时
+default = "gpt-4o"
+fallback = "claude-sonnet-4-20250514"  # provider 不可用时
 
 [model.anthropic]
 api_key_env = "ANTHROPIC_API_KEY"
